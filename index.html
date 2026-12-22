@@ -210,6 +210,8 @@ async function pickContact(){
      $('customer').value=name;$('mobile').value=tel;$('custAddress').value='';
      lastCustomerLookupKey='';lastAutoFilledCustomer=name;lastAutoFilledAddress='';
      update();lookupCustomerByMobile();
+     // lookup clears auto-filled names for new numbers, so set the contact name again
+     $('customer').value=name;lastAutoFilledCustomer=name;update();
    };
    use(tels[0]||'');
    if(!tels.length)msg.textContent='આ contact માં નંબર નથી. · No number in this contact.';
